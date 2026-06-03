@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Session Ready — ADHD Screening</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f0f4f8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 1.5rem;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 24px rgba(0,0,0,.1);
+      padding: 2.5rem 2rem;
+      width: 100%;
+      max-width: 540px;
+      text-align: center;
+    }
+
+    .check { font-size: 3rem; margin-bottom: 1rem; }
+    h1 { font-size: 1.5rem; color: #1a202c; margin-bottom: .5rem; }
+    .subtitle { font-size: .9rem; color: #718096; margin-bottom: 2rem; }
+
+    .url-box {
+      background: #ebf8ff;
+      border: 2px solid #4299e1;
+      border-radius: 10px;
+      padding: 1.25rem 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .url-label { font-size: .78rem; font-weight: 700; color: #2b6cb0; text-transform: uppercase;
+                 letter-spacing: .08em; margin-bottom: .4rem; }
+    .url-text {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #2c5282;
+      letter-spacing: .02em;
+      word-break: break-all;
+    }
+
+    .copy-btn {
+      display: inline-block;
+      margin-top: .75rem;
+      padding: .45rem 1.2rem;
+      background: #4299e1;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-size: .875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background .15s;
+    }
+    .copy-btn:hover { background: #3182ce; }
+
+    .steps {
+      text-align: left;
+      background: #f7fafc;
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+    .steps h2 { font-size: .9rem; font-weight: 700; color: #2d3748; margin-bottom: .6rem; }
+    .steps ol { padding-left: 1.2rem; }
+    .steps li { font-size: .875rem; color: #4a5568; margin-bottom: .35rem; line-height: 1.5; }
+
+    .new-session-btn {
+      display: inline-block;
+      padding: .55rem 1.5rem;
+      background: #e2e8f0;
+      color: #4a5568;
+      border: none;
+      border-radius: 8px;
+      font-size: .875rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background .15s;
+    }
+    .new-session-btn:hover { background: #cbd5e0; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="check">✅</div>
+    <h1>Session ready</h1>
+    <p class="subtitle">Give the patient the URL below and ask them to open it on their device.</p>
+
+    <div class="url-box">
+      <div class="url-label">Patient URL</div>
+      <div class="url-text" id="patientUrl">{{ patient_url }}</div>
+      <button class="copy-btn" onclick="copyUrl()">Copy</button>
+    </div>
+
+    <div class="steps">
+      <h2>What happens next</h2>
+      <ol>
+        <li>Patient opens <strong>{{ patient_url }}</strong> on their device (phone, tablet, or laptop).</li>
+        <li>They will be taken directly to Game 1 — no login required.</li>
+        <li>The 4 games take approximately 15–20 minutes in total.</li>
+        <li>When all games are done the patient sees a "Session complete" screen.</li>
+        <li>Open the <strong>Streamlit dashboard</strong> (localhost:8501) to load and analyse the results.</li>
+      </ol>
+    </div>
+
+    <a href="/" class="new-session-btn">← New session</a>
+  </div>
+
+  <script>
+    function copyUrl() {
+      navigator.clipboard.writeText("{{ patient_url }}").then(() => {
+        const btn = document.querySelector(".copy-btn");
+        btn.textContent = "Copied!";
+        setTimeout(() => { btn.textContent = "Copy"; }, 2000);
+      });
+    }
+  </script>
+</body>
+</html>

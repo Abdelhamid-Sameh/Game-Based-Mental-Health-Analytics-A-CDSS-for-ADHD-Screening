@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Participant Consent</title>
+    <link rel="stylesheet" href="css/shared.css" />
+    <style>
+        /* ── index.html page-specific styles ── */
+        .highlight-box {
+            background: #eef4fb;
+            border-left: 4px solid #1a3a5c;
+            padding: 14px 18px;
+            border-radius: 0 6px 6px 0;
+            margin-top: 8px;
+        }
+
+        .highlight-box p {
+            font-size: 14px;
+            color: #1a3a5c;
+        }
+
+        .registration-section h2 {
+            font-size: 16px;
+            text-transform: none;
+            letter-spacing: 0;
+            border: none;
+            padding: 0;
+            margin-bottom: 6px;
+        }
+
+        .registration-section p.sub {
+            font-size: 13.5px;
+            color: #555;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .consent-check {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            background: #f8fafc;
+            border: 1.5px solid #c8d4e0;
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 24px;
+            cursor: pointer;
+        }
+
+        .consent-check input[type="checkbox"] {
+            margin-top: 2px;
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+            cursor: pointer;
+            accent-color: #1a3a5c;
+        }
+
+        .consent-check span {
+            font-size: 14px;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* btn-begin maps to btn-primary — keep both names working */
+        .btn-begin {
+            width: 100%;
+            padding: 14px;
+            background: #1a3a5c;
+            color: #fff;
+            font-size: 16px;
+            font-weight: 700;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.2s;
+            letter-spacing: 0.03em;
+        }
+
+        .btn-begin:hover:not(:disabled) {
+            background: #245080;
+        }
+
+        .btn-begin:disabled {
+            background: #9ab0c8;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- Header -->
+        <div class="header">
+            <div class="institution">German University in Cairo &mdash; Faculty of Media Engineering and Technology
+            </div>
+            <h1>Gaming-Based Mental Health and Neurodiversity Analytics</h1>
+            <div class="meta">
+                Researcher: Abdelhamid Sameh Abdelhamid &nbsp;&bull;&nbsp;
+                Supervisor: Dr. Yomna M.I. Hassan &nbsp;&bull;&nbsp;
+                Spring 2026
+            </div>
+        </div>
+
+        <div class="body">
+
+            <!-- 1. Purpose -->
+            <div class="section">
+                <h2>1. Purpose of the Expirement</h2>
+                <p>You are invited to participate in a research expirement investigating whether behavioural patterns
+                    observed during browser-based cognitive games can support early screening for attention difficulties
+                    and psychological stress in Egyptian university students. This expirement is conducted as part of a
+                    Bachelor's thesis at the German University in Cairo.</p>
+            </div>
+
+            <!-- 2. What participation involves -->
+            <div class="section">
+                <h2>2. What Participation Involves</h2>
+                <p>If you agree to participate, you will be asked to complete the following in a single browser session
+                    lasting approximately <strong>20–25 minutes</strong>:</p>
+                <ul>
+                    <li>A short demographic questionnaire (age and gender)</li>
+                    <li>Two validated self-report questionnaires (ASRS-v1.1 Part A and PSS-10)</li>
+                    <li>Four short browser-based cognitive games</li>
+                </ul>
+                <div class="highlight-box">
+                    <p><strong>Important:</strong> The first game runs for exactly 5 minutes without a pause, and the
+                        third game runs for 3.5 minutes without a pause. Please ensure you are in a quiet environment
+                        and are ready before starting.</p>
+                    <p style="margin-top:10px;">After finishing all four games, a results page will load. <strong>Please
+                            press Continue and wait for this page to appear</strong> — it may take a few seconds. Once
+                        the page confirms your data has been recorded, it is safe to close the tab.</p>
+                    <p style="margin-top:10px;"><strong>Resume support:</strong> If you stop between games, you can
+                        continue later on the <strong>same device and browser</strong>.</p>
+                </div>
+            </div>
+
+            <!-- 3. Confidentiality -->
+            <div class="section">
+                <h2>3. Confidentiality and Data Handling</h2>
+                <p>Your privacy is protected as follows:</p>
+                <ul>
+                    <li>Your email address is <strong>never stored</strong>. It is immediately converted to an
+                        irreversible cryptographic hash (SHA-256) and discarded. It cannot be recovered or linked back
+                        to you.</li>
+                    <li>Your responses and gameplay data are stored securely on a private database accessible only to
+                        the researcher.</li>
+                    <li>Data will be used solely for academic research purposes and will be reported only in aggregate
+                        or anonymised form.</li>
+                    <li>No personally identifiable information will appear in the thesis or any publication.</li>
+                    <li>Your browser and device type (user agent) are recorded to account for device-related variation in reaction times.</li>
+                </ul>
+            </div>
+
+            <!-- 4. Voluntary participation -->
+            <div class="section">
+                <h2>4. Voluntary Participation and Right to Withdraw</h2>
+                <p>Participation is entirely voluntary. You may withdraw at any time before submitting your final
+                    responses simply by closing the browser tab. Once you submit your data on the final screen,
+                    withdrawal is not possible as your submission will be anonymised and cannot be identified for
+                    deletion.</p>
+            </div>
+
+            <!-- 5. Risks and benefits -->
+            <div class="section">
+                <h2>5. Risks and Benefits</h2>
+                <p>This expirement is expected to involve no more than minimal discomfort. The questionnaires ask
+                    about attention and stress — if any question causes discomfort, you may skip it
+                    or discontinue at any time. There is no direct personal benefit, but your participation contributes
+                    to research that may improve early support tools for students experiencing attention difficulties or
+                    stress.</p>
+            </div>
+
+            <!-- 6. Results -->
+            <div class="section">
+                <h2>6. Access to Results</h2>
+                <p>This expirement does not provide individual diagnostic results. The session ends with a neutral
+                    confirmation screen. The research findings will be available in the final thesis, which will be
+                    accessible through the GUC library after submission.</p>
+            </div>
+
+            <!-- 7. Contact -->
+            <div class="section">
+                <h2>7. Contact</h2>
+                <p>If you have any questions about this expirement, please contact the researcher at
+                    <strong>abdelhamid.ali@student.guc.edu.eg</strong> or the supervising faculty member, Dr. Yomna M.I.
+                    Hassan, at the Faculty of Media Engineering and Technology, GUC.
+                </p>
+            </div>
+
+            <!-- 8. Clinical collaboration -->
+            <div class="section">
+                <h2>8. Clinical Collaboration and Endorsement</h2>
+                <p>
+                    This project was shaped with feedback and foundational design ideas from
+                    <strong>Dr. Eman Dewedar</strong>,
+                    <strong>Psychologist at Evolve Psychology Center</strong>
+                    (Cognitive Behavioral Therapy and Counseling).
+                </p>
+                <p>
+                    Dr. Eman provided the foundational ideas for <strong>Game 3 (Stroop)</strong> and
+                    <strong>Game 4 (Digit Span)</strong>, helping align both tasks with clinically relevant
+                    cognitive assessment principles.
+                </p>
+                <p>
+                    Her background includes a BA in Psychology from The American University in Cairo and
+                    an MSc studies in Clinical Psychology at The British University in Egypt, with work
+                    focused on psychological assessment, therapy planning, and patient care.
+                </p>
+            </div>
+
+            <hr class="divider" />
+
+            <!-- Registration -->
+            <div class="section registration-section">
+                <h2>Register to Begin</h2>
+                <p class="sub">
+                    Your email is required only to prevent duplicate submissions. It will be cryptographically hashed
+                    immediately and never stored in readable form. You will not receive any emails.
+                </p>
+
+                <div class="field">
+                    <label for="email">Email address</label>
+                    <input type="email" id="email" placeholder="e.g. name@gmail.com OR name@student.guc.edu.eg"
+                        autocomplete="email" />
+                    <div class="note">Enter any valid email address. It is hashed on arrival and permanently discarded.
+                    </div>
+                </div>
+
+                <div class="consent-check" id="consentCheck" onclick="toggleConsent()">
+                    <input type="checkbox" id="consentBox" />
+                    <span>
+                        I have read and understood the information above. I am 18 years of age or older, and I
+                        voluntarily agree to participate in this expirement.
+                    </span>
+                </div>
+
+                <div class="error-msg" id="errorMsg"></div>
+
+                <button class="btn-begin" id="beginBtn" disabled onclick="handleBegin()">
+                    I Agree &mdash; Begin the expirement
+                </button>
+
+                <div class="spinner" id="spinner">Registering&hellip; please wait.</div>
+            </div>
+
+        </div><!-- /body -->
+    </div><!-- /container -->
+
+    <script src="js/config.js"></script>
+    <script src="js/session-continuity.js"></script>
+    <script>
+        // Clear any stale session data from a previous run
+        sessionStorage.clear();
+
+        window.addEventListener('load', async () => {
+            await SC.tryResumeFromIndex();
+        });
+
+        const emailInput = document.getElementById('email');
+        const consentBox = document.getElementById('consentBox');
+        const beginBtn = document.getElementById('beginBtn');
+        const errorMsg = document.getElementById('errorMsg');
+        const spinner = document.getElementById('spinner');
+
+        function toggleConsent() {
+            consentBox.checked = !consentBox.checked;
+            updateBtn();
+        }
+
+        // Prevent double-fire when clicking the checkbox itself
+        consentBox.addEventListener('click', e => e.stopPropagation());
+        consentBox.addEventListener('change', updateBtn);
+        emailInput.addEventListener('input', updateBtn);
+
+        function updateBtn() {
+            beginBtn.disabled = !(consentBox.checked && emailInput.value.trim().length > 3);
+        }
+
+        function showError(msg) {
+            errorMsg.textContent = msg;
+            errorMsg.style.display = 'block';
+            spinner.style.display = 'none';
+            beginBtn.disabled = false;
+        }
+
+        const _refCode = new URLSearchParams(window.location.search).get('ref') || '';
+
+        async function handleBegin() {
+            const email = emailInput.value.trim();
+
+            if (!email || !email.includes('@')) {
+                showError('Please enter a valid email address.');
+                return;
+            }
+
+            errorMsg.style.display = 'none';
+            beginBtn.disabled = true;
+            spinner.style.display = 'block';
+
+            try {
+                const res = await fetch(`${BACKEND_URL}/register`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, ref: _refCode }),
+                });
+
+                const data = await res.json();
+
+                if (res.status === 201) {
+                    SC.clearLocalSessionState();
+                    SC.storeSessionToken(data.token);
+                    SC.setAndMirror('session_start_time', Date.now());
+                    window.location.href = 'survey.html';
+                } else if (res.status === 409) {
+                    showError('This email address has already been used to participate. Each address may only be used once.');
+                } else {
+                    showError('Something went wrong. Please try again.');
+                }
+            } catch (err) {
+                showError('Could not reach the server. Please check your connection and try again.');
+            }
+        }
+    </script>
+
+</body>
+
+</html>

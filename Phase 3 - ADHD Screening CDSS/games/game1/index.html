@@ -1,0 +1,307 @@
+<!doctype html>
+<html>
+
+<head>
+    <script src="../js/config.js"></script>
+    <script src="../js/session-continuity.js"></script>
+    <script>
+        (async function () {
+            await SC.ensureSessionReady(['session_token', 'pss10_score'], '../index.html');
+        })();
+    </script>
+    <title>Whack-A-Mole</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="../css/game-shell-unified.css">
+    <link rel="icon" href="./css/hammer2.png">
+    <meta httpEquiv="Content-Type" content="text/html" />
+    <meta charSet="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+</head>
+
+<body class="g-shell-g1">
+
+    <form class="modal" id="instr-modal">
+
+        <!-- ── Step 1: Instructions ─────────────────────────────────────── -->
+        <div id="instr-step-1" class="instr-step">
+
+            <span class="instr-welcome">Welcome to</span>
+            <h1 class="instr-game-title">Whack-A-Mole</h1>
+
+            <div class="instr-rules">
+                <div class="instr-card">
+                    <div class="instr-demo-hole">
+                        <div class="mole instr-entity-shown"></div>
+                        <div class="rabbit"></div>
+                        <img src="css/hole.png" alt="">
+                    </div>
+                    <span class="instr-card-label do">&#10003;&nbsp;Tap the Mole</span>
+                </div>
+                <div class="instr-card">
+                    <div class="instr-demo-hole">
+                        <div class="mole"></div>
+                        <div class="rabbit instr-entity-shown"></div>
+                        <img src="css/hole.png" alt="">
+                    </div>
+                    <span class="instr-card-label dont">&#10007;&nbsp;Ignore the Rabbit</span>
+                </div>
+            </div>
+
+            <p class="instr-notes">
+                Moles pop up briefly — tap them as fast as you can!<br>
+                If a rabbit appears, <strong>do not tap it</strong>.<br><br>
+                This game runs for <strong>5 minutes without pause</strong>.<br>
+                Make sure you are ready before starting.
+            </p>
+
+            <div class="modal-btn-wrap">
+                <button type="button" class="instr-btn-primary" id="instr-practice-btn">
+                    Got it &mdash; Try a Practice Round &rarr;
+                </button>
+            </div>
+        </div>
+
+        <!-- ── Step 2: Practice ──────────────────────────────────────────── -->
+        <div id="instr-step-2" class="instr-step" style="display:none">
+
+            <p class="practice-title">Practice Round</p>
+            <p class="practice-subtitle">
+                Tap the mole &mdash; ignore the rabbit.<br>
+                Try a few before the real game starts.
+            </p>
+
+            <div class="practice-hole-wrap">
+                <div id="practice-hole" class="hole">
+                    <img src="css/hole.png" alt="">
+                    <div class="mole"></div>
+                    <div class="rabbit"></div>
+                </div>
+            </div>
+
+            <div id="practice-feedback" class="practice-feedback"></div>
+            <div id="practice-progress" class="practice-progress"></div>
+
+            <div class="modal-btn-wrap" id="practice-start-wrap" style="display:none">
+                <button type="button" class="instr-btn-primary start-btn">
+                    Start the Game &rarr;
+                </button>
+            </div>
+        </div>
+
+    </form>
+
+    <div class="container">
+        <div class="view">
+            <main>
+                <div class="hole">
+                    <img src="css/hole.png">
+                    <div class="mole"></div>
+                    <div class="rabbit"></div>
+                </div>
+                <div class="hole">
+                    <img src="css/hole.png">
+                    <div class="mole"></div>
+                    <div class="rabbit"></div>
+                </div>
+                <div class="hole">
+                    <img src="css/hole.png">
+                    <div class="mole"></div>
+                    <div class="rabbit"></div>
+                </div>
+                <div class="hole">
+                    <img src="css/hole.png">
+                    <div class="mole"></div>
+                    <div class="rabbit"></div>
+                </div>
+                <div class="hole">
+                    <img src="css/hole.png">
+                    <div class="mole"></div>
+                    <div class="rabbit"></div>
+                </div>
+                <div class="hole">
+                    <img src="css/hole.png">
+                    <div class="mole"></div>
+                    <div class="rabbit"></div>
+                </div>
+                <div class="hole">
+                    <img src="css/hole.png">
+                    <div class="mole"></div>
+                    <div class="rabbit"></div>
+                </div>
+                <div class="hole">
+                    <img src="css/hole.png">
+                    <div class="mole"></div>
+                    <div class="rabbit"></div>
+                </div>
+                <div class="hole">
+                    <img src="css/hole.png">
+                    <div class="mole"></div>
+                    <div class="rabbit"></div>
+                </div>
+                <span class="side-controls">
+                    <div class="side-controls--container">
+                        <div class="volume-level">
+                            <img src="css/volume.svg" alt="volume">
+                            <span class="hard"></span>
+                        </div>
+                    </div>
+                </span>
+            </main>
+            <div class="controls">
+                <div class="time">
+                    <p>Time</p>
+                    <span>-</span>
+                </div>
+                <div class="start">
+                    START
+                    <div class="start-hint">tap to begin</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="session-end" class="session-end">
+        <h2>Game 1 Complete</h2>
+        <h3 style="color:#fff;font-size:1.1rem;font-weight:400;opacity:.85;">
+            Taking you to Game 2&hellip;
+        </h3>
+    </div>
+
+    <script src="../js/g1-features.js"></script>
+    <script src="js/script.js"></script>
+
+    <!-- Practice trial logic (modal only — not logged to game1_log) -->
+    <script>
+        (function () {
+            function shuffle(arr) {
+                for (var i = arr.length - 1; i > 0; i--) {
+                    var j = Math.floor(Math.random() * (i + 1));
+                    var tmp = arr[i]; arr[i] = arr[j]; arr[j] = tmp;
+                }
+                return arr;
+            }
+
+            // Always 3 trials: 2 moles + 1 rabbit, shuffled — guarantees the
+            // participant sees at least one of each type before the real game.
+            var SEQUENCE = shuffle(['mole', 'mole', 'rabbit']);
+            var trialIdx = 0;
+            var handled = false;
+            var autoAdvanceTimer = null;
+            var nextTrialTimer = null;
+            var currentTrialToken = 0;
+
+            var practiceHole = document.getElementById('practice-hole');
+            var feedbackEl = document.getElementById('practice-feedback');
+            var progressEl = document.getElementById('practice-progress');
+            var startWrapEl = document.getElementById('practice-start-wrap');
+
+            // Called when user clicks "Got it — Try a Practice Round"
+            document.getElementById('instr-practice-btn').addEventListener('click', function () {
+                document.getElementById('instr-step-1').style.display = 'none';
+                document.getElementById('instr-step-2').style.display = '';
+                runTrial();
+            });
+
+            function clearPracticeTimers() {
+                if (autoAdvanceTimer) {
+                    clearTimeout(autoAdvanceTimer);
+                    autoAdvanceTimer = null;
+                }
+                if (nextTrialTimer) {
+                    clearTimeout(nextTrialTimer);
+                    nextTrialTimer = null;
+                }
+            }
+
+            function runTrial() {
+                if (trialIdx >= SEQUENCE.length) { finishPractice(); return; }
+
+                clearPracticeTimers();
+
+                handled = false;
+                var type = SEQUENCE[trialIdx];
+                currentTrialToken += 1;
+                var token = currentTrialToken;
+
+                feedbackEl.textContent = '';
+                feedbackEl.className = 'practice-feedback';
+                progressEl.textContent = 'Trial ' + (trialIdx + 1) + ' of ' + SEQUENCE.length;
+
+                practiceHole.classList.remove('up', 'up-rabbit');
+                practiceHole.style.display = '';
+                practiceHole.classList.add(type === 'mole' ? 'up' : 'up-rabbit');
+
+                // Auto-advance after 2 s if no tap
+                autoAdvanceTimer = setTimeout(function () {
+                    if (handled || token !== currentTrialToken) return;
+                    handled = true;
+                    practiceHole.classList.remove('up', 'up-rabbit');
+                    if (type === 'rabbit') {
+                        setFeedback('correct', '✓ Correct — you ignored the rabbit!');
+                    } else {
+                        setFeedback('incorrect', '✗ Try to tap the mole next time!');
+                    }
+                    nextTrialTimer = setTimeout(function () {
+                        if (token !== currentTrialToken) return;
+                        trialIdx++;
+                        runTrial();
+                    }, 900);
+                }, 2000);
+            }
+
+            function onTap(e) {
+                e.preventDefault();
+                if (handled) return;
+                var isMole = practiceHole.classList.contains('up');
+                var isRabbit = practiceHole.classList.contains('up-rabbit');
+                if (!isMole && !isRabbit) return;
+
+                handled = true;
+                clearPracticeTimers();
+                practiceHole.classList.remove('up', 'up-rabbit');
+                var type = SEQUENCE[trialIdx];
+                var token = currentTrialToken;
+
+                if (type === 'mole') {
+                    setFeedback('correct', '✓ Nice hit!');
+                } else {
+                    setFeedback('incorrect', '✗ Oops — don\'t tap the rabbit!');
+                }
+                nextTrialTimer = setTimeout(function () {
+                    if (token !== currentTrialToken) return;
+                    trialIdx++;
+                    runTrial();
+                }, 900);
+            }
+
+            function setFeedback(cls, msg) {
+                feedbackEl.className = 'practice-feedback ' + cls;
+                feedbackEl.textContent = msg;
+            }
+
+            function finishPractice() {
+                clearPracticeTimers();
+                practiceHole.style.display = 'none';
+                progressEl.textContent = '';
+                setFeedback('correct', '✓ You\'re ready! Click the button below to begin.');
+                startWrapEl.style.display = '';
+            }
+
+            practiceHole.addEventListener('mousedown', onTap);
+            practiceHole.addEventListener('touchstart', onTap, { passive: false });
+        })();
+    </script>
+
+    <script>
+        SC.renderProgressBanner();
+        const g1StartBtn = document.querySelector('.modal .start-btn');
+        if (g1StartBtn) {
+            g1StartBtn.addEventListener('click', () => {
+                const banner = document.getElementById('session-progress-banner');
+                if (banner) banner.remove();
+            });
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Game 4 - Digit Span Forward / Backward</title>
+    <script src="../js/config.js"></script>
+    <script src="../js/session-continuity.js"></script>
+    <link rel="stylesheet" href="css/styles.css?v=20260422c" />
+    <script>
+        (async function () {
+            await SC.ensureSessionReady(['session_token', 'game3_log'], '../index.html');
+        })();
+    </script>
+    <script defer src="js/game4.js?v=20260422b"></script>
+</head>
+
+<body data-page="intro">
+    <div class="page-shell page-shell--intro">
+        <section class="card intro-card">
+            <p class="eyebrow">Game 4</p>
+            <h1>Digit Span Forward / Backward</h1>
+            <p class="lead">Watch a stream of digits, then tap them back after the prompt appears.</p>
+            <ul class="intro-rules">
+                <li><strong>Forward:</strong> enter digits in the same order shown.</li>
+                <li><strong>Backward:</strong> enter digits in reverse order.</li>
+                <li>The sequence gets longer as you continue.</li>
+            </ul>
+            <div class="intro-image-grid" aria-label="Instruction examples">
+                <figure class="intro-image-card">
+                    <img src="assets/forward-example.svg" alt="Forward example showing 4 1 7 and answer 4 1 7" />
+                    <figcaption>Forward example</figcaption>
+                </figure>
+                <figure class="intro-image-card">
+                    <img src="assets/backward-example.svg" alt="Backward example showing 6 2 9 and answer 9 2 6" />
+                    <figcaption>Backward example</figcaption>
+                </figure>
+            </div>
+            <button id="startBtn" class="primary-btn intro-start-btn">Start</button>
+        </section>
+    </div>
+</body>
+
+</html>

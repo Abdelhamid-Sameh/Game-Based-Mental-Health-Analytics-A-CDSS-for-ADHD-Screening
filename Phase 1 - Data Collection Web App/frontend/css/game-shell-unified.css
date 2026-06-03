@@ -1,0 +1,172 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Sora:wght@600;700&display=swap');
+
+:root {
+  --shell-bg: rgba(8, 18, 30, 0.86);
+  --shell-bg-soft: rgba(8, 18, 30, 0.72);
+  --shell-border: rgba(120, 180, 255, 0.26);
+  --shell-text: #eaf1ff;
+  --shell-muted: #b8c6e6;
+  --shell-accent: #4f8cff;
+  --shell-accent-2: #24c3a6;
+  --shell-shadow: 0 14px 36px rgba(0, 0, 0, 0.34);
+}
+
+/* -----------------------------
+   Shared shell primitives
+   ----------------------------- */
+body.g-shell-g1 .modal,
+body.g-shell-g1 .session-end,
+body.g-shell-g2 #memory--start-modal,
+body.g-shell-g2 #memory--transition-modal,
+body.g-shell-g2 #memory--pause-modal {
+  background: rgba(3, 10, 18, 0.84);
+}
+
+body.g-shell-g1 .modal .title span,
+body.g-shell-g1 .modal .select,
+body.g-shell-g2 .memory--modal-box p,
+body.g-shell-g2 .memory--rule-sub,
+body.g-shell-g2 .memory--stage-label,
+body.g-shell-g3 .instructions,
+body.g-shell-g3 .feedback,
+body.g-shell-g1 #session-progress-banner,
+body.g-shell-g2 #session-progress-banner,
+body.g-shell-g3 #session-progress-banner {
+  color: var(--shell-muted);
+}
+
+body.g-shell-g1 #session-progress-banner,
+body.g-shell-g2 #session-progress-banner,
+body.g-shell-g3 #session-progress-banner {
+  border: 1px solid var(--shell-border);
+  border-radius: 12px;
+  background: rgba(8, 18, 30, 0.94) !important;
+  box-shadow: var(--shell-shadow);
+  font-family: 'Manrope', 'Segoe UI', sans-serif !important;
+}
+
+/* -----------------------------
+   Game 1: intro/menu/transition only
+   ----------------------------- */
+body.g-shell-g1 .modal .title,
+body.g-shell-g1 .modal .select,
+body.g-shell-g1 .view .controls > div,
+body.g-shell-g1 main .side-controls--container,
+body.g-shell-g1 .session-end h2,
+body.g-shell-g1 .session-end .retry {
+  font-family: 'Manrope', 'Segoe UI', sans-serif;
+}
+
+body.g-shell-g1 .modal .title h1 {
+  color: var(--shell-text);
+}
+
+body.g-shell-g1 .modal .buttons button {
+  border-radius: 14px;
+  font-family: 'Sora', 'Manrope', sans-serif;
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: 0.02em;
+  box-shadow: var(--shell-shadow);
+}
+
+body.g-shell-g1 .modal .buttons button:nth-child(1) {
+  background: linear-gradient(135deg, var(--shell-accent), #2f66d8);
+  color: #fff;
+}
+
+body.g-shell-g1 .view .controls > div,
+body.g-shell-g1 main .side-controls--container {
+  border-radius: 14px;
+  border-color: var(--shell-border);
+  background: var(--shell-bg-soft);
+  box-shadow: var(--shell-shadow);
+}
+
+body.g-shell-g1 .session-end h2,
+body.g-shell-g1 .session-end .retry,
+body.g-shell-g1 .view .controls > div {
+  color: var(--shell-text);
+}
+
+/* -----------------------------
+   Game 2: start/transition/pause/menu only
+   ----------------------------- */
+body.g-shell-g2 .memory--modal-box,
+body.g-shell-g2 .memory--menu-bar {
+  border-radius: 14px;
+  border: 1px solid var(--shell-border);
+  background: var(--shell-bg);
+  box-shadow: var(--shell-shadow);
+}
+
+body.g-shell-g2 .memory--modal-box {
+  color: var(--shell-text);
+}
+
+body.g-shell-g2 .memory--modal-box h2,
+body.g-shell-g2 .memory--app-name {
+  color: var(--shell-text);
+  font-family: 'Sora', 'Manrope', sans-serif;
+  letter-spacing: 0.04em;
+}
+
+body.g-shell-g2 .memory--modal-btn,
+body.g-shell-g2 .memory--pause-btn {
+  border-radius: 12px;
+  font-family: 'Sora', 'Manrope', sans-serif;
+  text-transform: none;
+  letter-spacing: 0.02em;
+}
+
+body.g-shell-g2 .memory--modal-btn {
+  background: linear-gradient(135deg, var(--shell-accent), var(--shell-accent-2));
+  color: #fff;
+  border: 0;
+}
+
+body.g-shell-g2 .memory--pause-btn {
+  border-color: var(--shell-border);
+  color: var(--shell-text);
+}
+
+body.g-shell-g2 .memory--pause-btn:hover:not(:disabled) {
+  border-color: rgba(120, 180, 255, 0.45);
+}
+
+body.g-shell-g2 .memory--stage-label {
+  font-family: 'Manrope', 'Segoe UI', sans-serif;
+}
+
+/* -----------------------------
+   Game 3: instructions/status shell only
+   ----------------------------- */
+body.g-shell-g3 #introCard,
+body.g-shell-g3 #doneCard {
+  border-radius: 16px;
+  border: 1px solid var(--shell-border);
+  box-shadow: var(--shell-shadow);
+}
+
+body.g-shell-g3 #introCard,
+body.g-shell-g3 #introCard .instructions,
+body.g-shell-g3 #introCard li {
+  color: #1f2937;
+}
+
+body.g-shell-g3 #introCard h2,
+body.g-shell-g3 #doneCard h2 {
+  font-family: 'Sora', 'Manrope', sans-serif;
+}
+
+body.g-shell-g3 #startBtn {
+  border-radius: 12px;
+  font-family: 'Sora', 'Manrope', sans-serif;
+  background: linear-gradient(135deg, var(--shell-accent), var(--shell-accent-2));
+}
+
+body.g-shell-g3 .statusRow .chip {
+  border: 1px solid var(--shell-border);
+  background: rgba(245, 249, 255, 0.94);
+  font-family: 'Manrope', 'Segoe UI', sans-serif;
+}

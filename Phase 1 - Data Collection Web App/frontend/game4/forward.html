@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Game 4 - Forward</title>
+    <script src="../js/config.js"></script>
+    <script src="../js/session-continuity.js"></script>
+    <link rel="stylesheet" href="css/styles.css?v=20260422c" />
+    <script defer src="js/game4.js?v=20260422b"></script>
+</head>
+
+<body data-page="forward">
+    <div class="page-shell">
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">Forward Recall</p>
+                <h1>Digit Span</h1>
+            </div>
+            <div class="status-pills" hidden>
+                <div class="pill"><span id="phaseLabel">Forward</span></div>
+            </div>
+        </header>
+
+        <main class="layout phase-layout">
+            <section class="card stage-card stage-card--single">
+                <div class="meta-row meta-row--top">
+                    <span class="meta-chip" id="spanChip">Digit count: 3</span>
+                    <span class="meta-chip" id="trialChip">Trial 1 / 2</span>
+                </div>
+
+                <div class="sequence-panel" id="sequencePanel" aria-live="polite">
+                    <div class="sequence-label" id="sequenceLabel">Current stream</div>
+                    <div class="sequence-display" id="sequenceDisplay">Loading</div>
+                    <div class="sequence-subtext" id="sequenceSubtext"></div>
+                </div>
+
+                <div class="response-panel" id="responsePanel" hidden>
+                    <div class="response-header">
+                        <div>
+                            <p class="eyebrow">Answer</p>
+                            <h3>Enter your response</h3>
+                        </div>
+                        <div class="response-counter" id="responseCounter">0 digits</div>
+                    </div>
+                    <div class="response-display" id="responseDisplay">_</div>
+                    <p class="practice-feedback" id="practiceFeedback" hidden></p>
+                    <div class="keypad" id="keypad" aria-label="Digit keypad"></div>
+                    <div class="control-row">
+                        <button id="retryPracticeBtn" class="secondary-btn" hidden>Try Practice Again</button>
+                        <button id="backspaceBtn" class="mini-btn">Backspace</button>
+                        <button id="clearBtn" class="mini-btn">Clear</button>
+                        <button id="submitBtn" class="primary-btn">Submit</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+</body>
+
+</html>

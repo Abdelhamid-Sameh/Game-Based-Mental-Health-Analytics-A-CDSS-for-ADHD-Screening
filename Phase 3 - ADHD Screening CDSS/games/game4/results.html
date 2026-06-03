@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Game 4 - Results</title>
+    <script src="../js/config.js"></script>
+    <script src="../js/session-continuity.js"></script>
+    <link rel="stylesheet" href="css/styles.css?v=20260422c" />
+    <script defer src="js/game4.js?v=20260422b"></script>
+</head>
+
+<body data-page="results">
+    <div class="page-shell">
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">Game 4</p>
+                <h1>Results</h1>
+            </div>
+            <div class="status-pills">
+                <div class="pill"><span id="phaseLabel">Complete</span></div>
+            </div>
+        </header>
+
+        <main class="layout">
+            <section class="card hero hero--compact">
+                <div>
+                    <p class="eyebrow">Session complete</p>
+                    <h2>Your feature calculation is ready.</h2>
+                    <p class="lead">This screen shows the computed Game 4 features and the raw trial/event logs for
+                        testing.</p>
+                </div>
+                <div class="action-row">
+                    <button id="copyFeaturesBtn" class="secondary-btn">Copy features</button>
+                    <button id="copyLogBtn" class="secondary-btn">Copy log</button>
+                    <button id="restartBtn" class="primary-btn">Restart</button>
+                </div>
+            </section>
+
+            <section class="card summary-card">
+                <div class="summary-grid">
+                    <div class="summary-item">
+                        <span class="summary-label">Forward span max</span>
+                        <strong id="forwardMax">-</strong>
+                    </div>
+                    <div class="summary-item">
+                        <span class="summary-label">Backward span max</span>
+                        <strong id="backwardMax">-</strong>
+                    </div>
+                    <div class="summary-item">
+                        <span class="summary-label">Span ratio</span>
+                        <strong id="spanRatio">-</strong>
+                    </div>
+                    <div class="summary-item">
+                        <span class="summary-label">DSB perseveration count</span>
+                        <strong id="dsbPerseverationCount">-</strong>
+                    </div>
+                    <div class="summary-item">
+                        <span class="summary-label">Total raw score</span>
+                        <strong id="rawScore">-</strong>
+                    </div>
+                </div>
+            </section>
+
+            <section class="card results-card">
+                <div class="results-grid" id="resultsGrid"></div>
+                <details class="debug-panel" id="debugPanel">
+                    <summary>Show trial log and raw events</summary>
+                    <div class="debug-columns">
+                        <div>
+                            <h3>Trials</h3>
+                            <pre id="trialLogOutput"></pre>
+                        </div>
+                        <div>
+                            <h3>Events</h3>
+                            <pre id="eventLogOutput"></pre>
+                        </div>
+                    </div>
+                </details>
+            </section>
+        </main>
+    </div>
+</body>
+
+</html>

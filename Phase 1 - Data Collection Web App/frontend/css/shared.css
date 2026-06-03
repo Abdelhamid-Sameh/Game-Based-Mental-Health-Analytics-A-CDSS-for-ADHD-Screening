@@ -1,0 +1,189 @@
+/* ============================================================
+   shared.css — common styles for index.html, survey.html, results.html
+   ============================================================ */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: #f4f6f9;
+  color: #222;
+  min-height: 100vh;
+  padding: 40px 16px;
+}
+
+/* ── Card container ── */
+.container {
+  max-width: 760px;
+  margin: 0 auto;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.10);
+  overflow: hidden;
+}
+
+/* ── Page header (dark blue banner) ── */
+.header {
+  background: #1a3a5c;
+  color: #fff;
+  padding: 32px 40px 24px;
+}
+
+.header .institution {
+  font-size: 13px;
+  letter-spacing: 0.05em;
+  opacity: 0.8;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+}
+
+.header h1 {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.header .meta {
+  font-size: 13px;
+  opacity: 0.75;
+  margin-top: 10px;
+}
+
+/* ── Page body ── */
+.body {
+  padding: 36px 40px;
+}
+
+/* ── Sections ── */
+.section {
+  margin-bottom: 32px;
+}
+
+.section h2 {
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: #1a3a5c;
+  border-bottom: 2px solid #e0e8f0;
+  padding-bottom: 6px;
+  margin-bottom: 12px;
+}
+
+.section p,
+.section li {
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: #333;
+}
+
+.section ul {
+  padding-left: 20px;
+}
+
+.section ul li {
+  margin-bottom: 4px;
+}
+
+/* ── Divider ── */
+hr.divider {
+  border: none;
+  border-top: 1px solid #e8edf2;
+  margin: 32px 0;
+}
+
+/* ── Form fields ── */
+.field {
+  margin-bottom: 18px;
+}
+
+.field label {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 6px;
+}
+
+.field input[type="text"],
+.field input[type="number"],
+.field input[type="email"],
+.field select {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1.5px solid #c8d4e0;
+  border-radius: 6px;
+  font-size: 14.5px;
+  color: #222;
+  outline: none;
+  transition: border-color 0.2s;
+  background: #fff;
+}
+
+.field input:focus,
+.field select:focus {
+  border-color: #1a3a5c;
+}
+
+.field .note {
+  font-size: 12px;
+  color: #777;
+  margin-top: 5px;
+}
+
+/* ── Primary button ── */
+.btn-primary {
+  width: 100%;
+  padding: 14px;
+  background: #1a3a5c;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s;
+  letter-spacing: 0.03em;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: #245080;
+}
+
+.btn-primary:disabled {
+  background: #9ab0c8;
+  cursor: not-allowed;
+}
+
+/* ── Error message ── */
+.error-msg {
+  display: none;
+  background: #fdecea;
+  border: 1px solid #f5c6c2;
+  color: #b00020;
+  border-radius: 6px;
+  padding: 12px 16px;
+  font-size: 13.5px;
+  margin-bottom: 16px;
+}
+
+/* ── Spinner ── */
+.spinner {
+  display: none;
+  text-align: center;
+  margin-top: 12px;
+  font-size: 13.5px;
+  color: #555;
+}
+
+/* ── Responsive ── */
+@media (max-width: 600px) {
+  .header,
+  .body {
+    padding: 24px 20px;
+  }
+}

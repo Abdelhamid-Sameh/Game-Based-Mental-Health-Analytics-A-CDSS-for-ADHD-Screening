@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Survey</title>
+    <link rel="stylesheet" href="css/shared.css" />
+    <style>
+        /* ── survey.html page-specific styles ── */
+
+        .section-block {
+            margin-bottom: 36px;
+        }
+
+        .section-block .block-title {
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.07em;
+            color: #1a3a5c;
+            border-bottom: 2px solid #e0e8f0;
+            padding-bottom: 6px;
+            margin-bottom: 6px;
+        }
+
+        .section-block .block-subtitle {
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        /* ── Demographics ── */
+        .demo-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        @media (max-width: 540px) {
+            .demo-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .radio-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 6px;
+        }
+
+        .radio-pill input[type="radio"] {
+            display: none;
+        }
+
+        .radio-pill label {
+            display: inline-block;
+            padding: 7px 16px;
+            border: 1.5px solid #c8d4e0;
+            border-radius: 20px;
+            font-size: 13.5px;
+            color: #444;
+            cursor: pointer;
+            transition: background 0.15s, border-color 0.15s, color 0.15s;
+            user-select: none;
+        }
+
+        .radio-pill input[type="radio"]:checked+label {
+            background: #1a3a5c;
+            border-color: #1a3a5c;
+            color: #fff;
+            font-weight: 600;
+        }
+
+        /* ── Likert scale ── */
+        .likert-scale-header {
+            display: grid;
+            gap: 4px;
+            margin-bottom: 4px;
+            padding: 0 0 0 8px;
+        }
+
+        .likert-scale-header span {
+            font-size: 11.5px;
+            font-weight: 600;
+            text-align: center;
+            color: #555;
+            line-height: 1.3;
+        }
+
+        .likert-item {
+            display: grid;
+            gap: 4px;
+            align-items: center;
+            padding: 10px 8px;
+            border-radius: 6px;
+            transition: background 0.15s;
+            margin-bottom: 4px;
+        }
+
+        .likert-item:nth-child(odd) {
+            background: #f8fafc;
+        }
+
+        .likert-item.unanswered {
+            background: #fff3f3 !important;
+            outline: 1.5px solid #f5c6c2;
+        }
+
+        .likert-item .q-text {
+            font-size: 14px;
+            line-height: 1.55;
+            color: #222;
+            grid-column: 1;
+        }
+
+        .likert-item .q-num {
+            font-size: 12px;
+            color: #888;
+            font-weight: 600;
+            margin-right: 4px;
+        }
+
+        .likert-opts {
+            display: contents;
+        }
+
+        .likert-opt {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .likert-opt input[type="radio"] {
+            width: 18px;
+            height: 18px;
+            accent-color: #1a3a5c;
+            cursor: pointer;
+        }
+
+        /* ASRS: 5 columns (Never … Very Often) */
+        .asrs-header {
+            grid-template-columns: 3fr repeat(5, 1fr);
+        }
+
+        .asrs-item {
+            grid-template-columns: 3fr repeat(5, 1fr);
+        }
+
+        /* PSS: 5 columns (Never … Very Often) */
+        .pss-header {
+            grid-template-columns: 3fr repeat(5, 1fr);
+        }
+
+        .pss-item {
+            grid-template-columns: 3fr repeat(5, 1fr);
+        }
+
+        @media (max-width: 560px) {
+
+            .likert-scale-header,
+            .likert-item {
+                grid-template-columns: 1fr !important;
+            }
+
+            .likert-scale-header {
+                display: none;
+            }
+
+            .likert-item {
+                display: flex;
+                flex-direction: column;
+                gap: 8px;
+            }
+
+            .likert-opts {
+                display: flex;
+                justify-content: space-around;
+                width: 100%;
+            }
+
+            .likert-opt {
+                flex-direction: column;
+                gap: 4px;
+                font-size: 11px;
+                color: #555;
+            }
+
+            .likert-opt::after {
+                content: attr(data-label);
+                font-size: 10.5px;
+                color: #666;
+                text-align: center;
+            }
+        }
+
+        /* ── Submit area ── */
+        .submit-area {
+            margin-top: 8px;
+        }
+
+        .validation-msg {
+            display: none;
+            background: #fff3cd;
+            border: 1px solid #ffc107;
+            color: #856404;
+            border-radius: 6px;
+            padding: 12px 16px;
+            font-size: 13.5px;
+            margin-bottom: 16px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- Header -->
+        <div class="header">
+            <div class="institution">German University in Cairo &mdash; Faculty of Media Engineering and Technology
+            </div>
+            <h1>Gaming-Based Mental Health and Neurodiversity Analytics</h1>
+            <div class="meta">Step 1 of 3 &nbsp;&bull;&nbsp; Background Questions</div>
+        </div>
+
+        <div class="body">
+
+            <!-- ── Section A: About You ── -->
+            <div class="section-block">
+                <div class="block-title">About You</div>
+                <div class="block-subtitle">These details help us understand the expirement sample. Age is optional.
+                </div>
+
+                <div class="demo-grid">
+
+                    <div class="field">
+                        <label for="age">Age <span style="font-weight:400;color:#888;">(optional)</span></label>
+                        <input type="number" id="age" min="16" max="99" step="1" inputmode="numeric" pattern="[0-9]*"
+                            placeholder="e.g. 21" />
+                    </div>
+
+                    <div class="field">
+                        <label>Gender</label>
+                        <div class="radio-group">
+                            <div class="radio-pill">
+                                <input type="radio" name="gender" id="g_male" value="0" />
+                                <label for="g_male">Male</label>
+                            </div>
+                            <div class="radio-pill">
+                                <input type="radio" name="gender" id="g_female" value="1" />
+                                <label for="g_female">Female</label>
+                            </div>
+                            <div class="radio-pill">
+                                <input type="radio" name="gender" id="g_nb" value="2" />
+                                <label for="g_nb">Non-binary</label>
+                            </div>
+                            <div class="radio-pill">
+                                <input type="radio" name="gender" id="g_pnts" value="null" />
+                                <label for="g_pnts">Prefer not to say</label>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <hr class="divider" />
+
+            <!-- ── Section B: ASRS Part A ── -->
+            <div class="section-block">
+                <div class="block-title">Section 1 of 2 &mdash; Attention Screening</div>
+                <div class="block-subtitle">
+                    Please answer the following questions about how you have felt and conducted yourself
+                    <strong>over the past 6 months</strong>. For each item, select the response that best
+                    describes your behaviour.
+                </div>
+
+                <!-- Scale header -->
+                <div class="likert-scale-header asrs-header">
+                    <span></span>
+                    <span>Never</span>
+                    <span>Rarely</span>
+                    <span>Sometimes</span>
+                    <span>Often</span>
+                    <span>Very Often</span>
+                </div>
+
+                <!-- ASRS item 1 -->
+                <div class="likert-item asrs-item" id="asrs_1_row">
+                    <div class="q-text"><span class="q-num">1.</span>How often do you have trouble wrapping up the final
+                        details of a project, once the challenging parts have been done?</div>
+                    <div class="likert-opts">
+                        <div class="likert-opt" data-label="Never"> <input type="radio" name="asrs_1" value="0" /></div>
+                        <div class="likert-opt" data-label="Rarely"> <input type="radio" name="asrs_1" value="1" />
+                        </div>
+                        <div class="likert-opt" data-label="Sometimes"><input type="radio" name="asrs_1" value="2" />
+                        </div>
+                        <div class="likert-opt" data-label="Often"> <input type="radio" name="asrs_1" value="3" /></div>
+                        <div class="likert-opt" data-label="V. Often"> <input type="radio" name="asrs_1" value="4" />
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ASRS item 2 -->
+                <div class="likert-item asrs-item" id="asrs_2_row">
+                    <div class="q-text"><span class="q-num">2.</span>How often do you have difficulty getting things in
+                        order when you have to do a task that requires organisation?</div>
+                    <div class="likert-opts">
+                        <div class="likert-opt" data-label="Never"> <input type="radio" name="asrs_2" value="0" /></div>
+                        <div class="likert-opt" data-label="Rarely"> <input type="radio" name="asrs_2" value="1" />
+                        </div>
+                        <div class="likert-opt" data-label="Sometimes"><input type="radio" name="asrs_2" value="2" />
+                        </div>
+                        <div class="likert-opt" data-label="Often"> <input type="radio" name="asrs_2" value="3" /></div>
+                        <div class="likert-opt" data-label="V. Often"> <input type="radio" name="asrs_2" value="4" />
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ASRS item 3 -->
+                <div class="likert-item asrs-item" id="asrs_3_row">
+                    <div class="q-text"><span class="q-num">3.</span>How often do you have problems remembering
+                        appointments or obligations?</div>
+                    <div class="likert-opts">
+                        <div class="likert-opt" data-label="Never"> <input type="radio" name="asrs_3" value="0" /></div>
+                        <div class="likert-opt" data-label="Rarely"> <input type="radio" name="asrs_3" value="1" />
+                        </div>
+                        <div class="likert-opt" data-label="Sometimes"><input type="radio" name="asrs_3" value="2" />
+                        </div>
+                        <div class="likert-opt" data-label="Often"> <input type="radio" name="asrs_3" value="3" /></div>
+                        <div class="likert-opt" data-label="V. Often"> <input type="radio" name="asrs_3" value="4" />
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ASRS item 4 -->
+                <div class="likert-item asrs-item" id="asrs_4_row">
+                    <div class="q-text"><span class="q-num">4.</span>When you have a task that requires a lot of
+                        thought, how often do you avoid or delay getting started?</div>
+                    <div class="likert-opts">
+                        <div class="likert-opt" data-label="Never"> <input type="radio" name="asrs_4" value="0" /></div>
+                        <div class="likert-opt" data-label="Rarely"> <input type="radio" name="asrs_4" value="1" />
+                        </div>
+                        <div class="likert-opt" data-label="Sometimes"><input type="radio" name="asrs_4" value="2" />
+                        </div>
+                        <div class="likert-opt" data-label="Often"> <input type="radio" name="asrs_4" value="3" /></div>
+                        <div class="likert-opt" data-label="V. Often"> <input type="radio" name="asrs_4" value="4" />
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ASRS item 5 -->
+                <div class="likert-item asrs-item" id="asrs_5_row">
+                    <div class="q-text"><span class="q-num">5.</span>How often do you fidget or squirm with your hands
+                        or feet when you have to sit down for a long time?</div>
+                    <div class="likert-opts">
+                        <div class="likert-opt" data-label="Never"> <input type="radio" name="asrs_5" value="0" /></div>
+                        <div class="likert-opt" data-label="Rarely"> <input type="radio" name="asrs_5" value="1" />
+                        </div>
+                        <div class="likert-opt" data-label="Sometimes"><input type="radio" name="asrs_5" value="2" />
+                        </div>
+                        <div class="likert-opt" data-label="Often"> <input type="radio" name="asrs_5" value="3" /></div>
+                        <div class="likert-opt" data-label="V. Often"> <input type="radio" name="asrs_5" value="4" />
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ASRS item 6 -->
+                <div class="likert-item asrs-item" id="asrs_6_row">
+                    <div class="q-text"><span class="q-num">6.</span>How often do you feel overly active and compelled
+                        to do things, like you were driven by a motor?</div>
+                    <div class="likert-opts">
+                        <div class="likert-opt" data-label="Never"> <input type="radio" name="asrs_6" value="0" /></div>
+                        <div class="likert-opt" data-label="Rarely"> <input type="radio" name="asrs_6" value="1" />
+                        </div>
+                        <div class="likert-opt" data-label="Sometimes"><input type="radio" name="asrs_6" value="2" />
+                        </div>
+                        <div class="likert-opt" data-label="Often"> <input type="radio" name="asrs_6" value="3" /></div>
+                        <div class="likert-opt" data-label="V. Often"> <input type="radio" name="asrs_6" value="4" />
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <hr class="divider" />
+
+            <!-- ── Section C: PSS-10 ── -->
+            <div class="section-block">
+                <div class="block-title">Section 2 of 2 &mdash; Stress Screening</div>
+                <div class="block-subtitle">
+                    The questions below ask about your feelings and thoughts
+                    <strong>during the last month</strong>. In each case, indicate how often you felt or
+                    thought a certain way.
+                </div>
+
+                <!-- Scale header -->
+                <div class="likert-scale-header pss-header">
+                    <span></span>
+                    <span>Never</span>
+                    <span>Almost Never</span>
+                    <span>Sometimes</span>
+                    <span>Fairly Often</span>
+                    <span>Very Often</span>
+                </div>
+
+                <!-- PSS item 1 -->
+                <div class="likert-item pss-item" id="pss_1_row">
+                    <div class="q-text"><span class="q-num">1.</span>In the last month, how often have you been upset
+                        because of something that happened unexpectedly?</div>
+                    <div class="likert-opts">
+                        <div class="likert-opt" data-label="Never"> <input type="radio" name="pss_1" value="0" /></div>
+                        <div class="likert-opt" data-label="Almost Never"> <input type="radio" name="pss_1" value="1" />
+                        </div>
+                        <div class="likert-opt" data-label="Sometimes"> <input type="radio" name="pss_1" value="2" />
+                        </div>
+                        <div class="likert-opt" data-label="Fairly Often"> <input type="radio" name="pss_1" value="3" />
+                        </div>
+                        <div class="likert-opt" data-label="Very Often"> <input type="radio" name="pss_1" value="4" />
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PSS item 2 -->
+                <div class="likert-item pss-item" id="pss_2_row">
+                    <div class="q-text"><span class="q-num">2.</span>In the last month, how often have you felt that you
+                        were unable to control the important things in your life?</div>
+                    <div class="likert-opts">
+                        <div class="likert-opt" data-label="Never"> <input type="radio" name="pss_2" value="0" /></div>
+                        <div class="likert-opt" data-label="Almost Never"> <input type="radio" name="pss_2" value="1" />
+                        </div>
+                        <div class="likert-opt" data-label="Sometimes"> <input type="radio" name="pss_2" value="2" />
+                        </div>
+                        <div class="likert-opt" data-label="Fairly Often"> <input type="radio" name="pss_2" value="3" />
+                        </div>
+                        <div class="likert-opt" data-label="Very Often"> <input type="radio" name="pss_2" value="4" />
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PSS item 3 -->
+                <div class="likert-item pss-item" id="pss_3_row">
+                    <div class="q-text"><span class="q-num">3.</span>In the last month, how often have you felt nervous
+                        and "stressed"?</div>
+                    <div class="likert-opts">
+                        <div class="likert-opt" data-label="Never"> <input type="radio" name="pss_3" value="0" /></div>
+                        <div class="likert-opt" data-label="Almost Never"> <input type="radio" name="pss_3" value="1" />
+                        </div>
+                        <div class="likert-opt" data-label="Sometimes"> <input type="radio" name="pss_3" value="2" />
+                        </div>
+                        <div class="likert-opt" data-label="Fairly Often"> <input type="radio" name="pss_3" value="3" />
+                        </div>
+                        <div class="likert-opt" data-label="Very Often"> <input type="radio" name="pss_3" value="4" />
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PSS item 4 (reverse) -->
+                <div class="likert-item pss-item" id="pss_4_row">
+                    <div class="q-text"><span class="q-num">4.</span>In the last month, how often have you felt
+                        confident about your ability to handle your personal problems?</div>
+                    <div class="likert-opts">
+                        <div class="likert-opt" data-label="Never"> <input type="radio" name="pss_4" value="0" /></div>
+                        <div class="likert-opt" data-label="Almost Never"> <input type="radio" name="pss_4" value="1" />
+                        </div>
+                        <div class="likert-opt" data-label="Sometimes"> <input type="radio" name="pss_4" value="2" />
+                        </div>
+                        <div class="likert-opt" data-label="Fairly Often"> <input type="radio" name="pss_4" value="3" />
+                        </div>
+                        <div class="likert-opt" data-label="Very Often"> <input type="radio" name="pss_4" value="4" />
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PSS item 5 (reverse) -->
+                <div class="likert-item pss-item" id="pss_5_row">
+                    <div class="q-text"><span class="q-num">5.</span>In the last month, how often have you felt that
+                        things were going your way?</div>
+                    <div class="likert-opts">
+                        <div class="likert-opt" data-label="Never"> <input type="radio" name="pss_5" value="0" /></div>
+                        <div class="likert-opt" data-label="Almost Never"> <input type="radio" name="pss_5" value="1" />
+                        </div>
+                        <div class="likert-opt" data-label="Sometimes"> <input type="radio" name="pss_5" value="2" />
+                        </div>
+                        <div class="likert-opt" data-label="Fairly Often"> <input type="radio" name="pss_5" value="3" />
+                        </div>
+                        <div class="likert-opt" data-label="Very Often"> <input type="radio" name="pss_5" value="4" />
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PSS item 6 -->
+                <div class="likert-item pss-item" id="pss_6_row">
+                    <div class="q-text"><span class="q-num">6.</span>In the last month, how often have you found that
+                        you could not cope with all the things that you had to do?</div>
+                    <div class="likert-opts">
+                        <div class="likert-opt" data-label="Never"> <input type="radio" name="pss_6" value="0" /></div>
+                        <div class="likert-opt" data-label="Almost Never"> <input type="radio" name="pss_6" value="1" />
+                        </div>
+                        <div class="likert-opt" data-label="Sometimes"> <input type="radio" name="pss_6" value="2" />
+                        </div>
+                        <div class="likert-opt" data-label="Fairly Often"> <input type="radio" name="pss_6" value="3" />
+                        </div>
+                        <div class="likert-opt" data-label="Very Often"> <input type="radio" name="pss_6" value="4" />
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PSS item 7 (reverse) -->
+                <div class="likert-item pss-item" id="pss_7_row">
+                    <div class="q-text"><span class="q-num">7.</span>In the last month, how often have you been able to
+                        control irritations in your life?</div>
+                    <div class="likert-opts">
+                        <div class="likert-opt" data-label="Never"> <input type="radio" name="pss_7" value="0" /></div>
+                        <div class="likert-opt" data-label="Almost Never"> <input type="radio" name="pss_7" value="1" />
+                        </div>
+                        <div class="likert-opt" data-label="Sometimes"> <input type="radio" name="pss_7" value="2" />
+                        </div>
+                        <div class="likert-opt" data-label="Fairly Often"> <input type="radio" name="pss_7" value="3" />
+                        </div>
+                        <div class="likert-opt" data-label="Very Often"> <input type="radio" name="pss_7" value="4" />
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PSS item 8 (reverse) -->
+                <div class="likert-item pss-item" id="pss_8_row">
+                    <div class="q-text"><span class="q-num">8.</span>In the last month, how often have you felt that you
+                        were on top of things?</div>
+                    <div class="likert-opts">
+                        <div class="likert-opt" data-label="Never"> <input type="radio" name="pss_8" value="0" /></div>
+                        <div class="likert-opt" data-label="Almost Never"> <input type="radio" name="pss_8" value="1" />
+                        </div>
+                        <div class="likert-opt" data-label="Sometimes"> <input type="radio" name="pss_8" value="2" />
+                        </div>
+                        <div class="likert-opt" data-label="Fairly Often"> <input type="radio" name="pss_8" value="3" />
+                        </div>
+                        <div class="likert-opt" data-label="Very Often"> <input type="radio" name="pss_8" value="4" />
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PSS item 9 -->
+                <div class="likert-item pss-item" id="pss_9_row">
+                    <div class="q-text"><span class="q-num">9.</span>In the last month, how often have you been angered
+                        because of things that were outside of your control?</div>
+                    <div class="likert-opts">
+                        <div class="likert-opt" data-label="Never"> <input type="radio" name="pss_9" value="0" /></div>
+                        <div class="likert-opt" data-label="Almost Never"> <input type="radio" name="pss_9" value="1" />
+                        </div>
+                        <div class="likert-opt" data-label="Sometimes"> <input type="radio" name="pss_9" value="2" />
+                        </div>
+                        <div class="likert-opt" data-label="Fairly Often"> <input type="radio" name="pss_9" value="3" />
+                        </div>
+                        <div class="likert-opt" data-label="Very Often"> <input type="radio" name="pss_9" value="4" />
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PSS item 10 -->
+                <div class="likert-item pss-item" id="pss_10_row">
+                    <div class="q-text"><span class="q-num">10.</span>In the last month, how often have you felt
+                        difficulties were piling up so high that you could not overcome them?</div>
+                    <div class="likert-opts">
+                        <div class="likert-opt" data-label="Never"> <input type="radio" name="pss_10" value="0" /></div>
+                        <div class="likert-opt" data-label="Almost Never"> <input type="radio" name="pss_10"
+                                value="1" /></div>
+                        <div class="likert-opt" data-label="Sometimes"> <input type="radio" name="pss_10" value="2" />
+                        </div>
+                        <div class="likert-opt" data-label="Fairly Often"> <input type="radio" name="pss_10"
+                                value="3" /></div>
+                        <div class="likert-opt" data-label="Very Often"> <input type="radio" name="pss_10" value="4" />
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- ── Submit ── -->
+            <div class="submit-area">
+                <div class="validation-msg" id="validationMsg"></div>
+                <button class="btn-primary" id="continueBtn" onclick="handleContinue()">
+                    Continue to the Games &rarr;
+                </button>
+            </div>
+
+        </div><!-- /body -->
+    </div><!-- /container -->
+
+    <script src="js/config.js"></script>
+    <script src="js/session-continuity.js"></script>
+    <script>
+        // ── Navigation guard ──
+        (async function initSurveyGuard() {
+            const ok = await SC.ensureSessionReady(['session_token'], 'index.html');
+            if (!ok) return;
+        })();
+
+        const validationMsg = document.getElementById('validationMsg');
+
+        function getRadioValue(name) {
+            const el = document.querySelector(`input[name="${name}"]:checked`);
+            return el ? el.value : null;
+        }
+
+        function showValidation(msg) {
+            validationMsg.textContent = msg;
+            validationMsg.style.display = 'block';
+            validationMsg.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function handleContinue() {
+            validationMsg.style.display = 'none';
+
+            // ── Collect & validate ASRS ──
+            const asrsNames = ['asrs_1', 'asrs_2', 'asrs_3', 'asrs_4', 'asrs_5', 'asrs_6'];
+            const asrsVals = asrsNames.map(n => getRadioValue(n));
+            const asrsMissing = asrsNames.filter((n, i) => asrsVals[i] === null);
+
+            // ── Collect & validate PSS ──
+            const pssNames = ['pss_1', 'pss_2', 'pss_3', 'pss_4', 'pss_5', 'pss_6', 'pss_7', 'pss_8', 'pss_9', 'pss_10'];
+            const pssVals = pssNames.map(n => getRadioValue(n));
+            const pssMissing = pssNames.filter((n, i) => pssVals[i] === null);
+
+            const allMissing = [...asrsMissing, ...pssMissing];
+
+            if (allMissing.length > 0) {
+                // Highlight unanswered rows
+                document.querySelectorAll('.likert-item').forEach(el => el.classList.remove('unanswered'));
+                allMissing.forEach(name => {
+                    const prefix = name.startsWith('asrs') ? 'asrs' : 'pss';
+                    const num = name.split('_').pop();
+                    const row = document.getElementById(`${prefix}_${num}_row`);
+                    if (row) row.classList.add('unanswered');
+                });
+                showValidation(`Please answer all ${allMissing.length} highlighted question(s) before continuing.`);
+                // Scroll to first unanswered
+                const firstUnanswered = document.querySelector('.unanswered');
+                if (firstUnanswered) firstUnanswered.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                return;
+            }
+
+            // ── Score ASRS (0–24, cut-off ≥ 14) ──
+            const asrsScore = asrsVals.reduce((sum, v) => sum + parseInt(v), 0);
+            const asrsLabel = asrsScore >= 14 ? 1 : 0;
+
+            // ── Score PSS-10 (reverse items 4, 5, 7, 8 → 1-indexed) ──
+            const pssReverseIdx = new Set([3, 4, 6, 7]); // 0-indexed positions of items 4,5,7,8
+            const pssScore = pssVals.reduce((sum, v, i) => {
+                const raw = parseInt(v);
+                return sum + (pssReverseIdx.has(i) ? (4 - raw) : raw);
+            }, 0);
+
+            // ── Collect demographics ──
+            const ageRaw = document.getElementById('age').value.trim();
+            let age = null;
+            if (ageRaw !== '') {
+                if (!/^\d+$/.test(ageRaw)) {
+                    showValidation('Age must contain digits only.');
+                    return;
+                }
+
+                const parsedAge = Number(ageRaw);
+                if (!Number.isInteger(parsedAge) || parsedAge < 16 || parsedAge > 99) {
+                    showValidation('Age must be between 16 and 99.');
+                    return;
+                }
+
+                age = parsedAge;
+            }
+
+            const genderRaw = getRadioValue('gender');
+            let gender = null;
+            if (genderRaw !== null) {
+                gender = genderRaw === 'null' ? null : parseInt(genderRaw);
+            }
+
+            // ── Write to sessionStorage + localStorage ──
+            SC.setAndMirror('participant_info', { age, gender });
+            SC.setAndMirror('asrs_score', asrsScore);
+            SC.setAndMirror('asrs_label', asrsLabel);
+            SC.setAndMirror('pss10_score', pssScore);
+            if (!sessionStorage.getItem('session_start_time')) {
+                SC.setAndMirror('session_start_time', Date.now());
+            } else {
+                SC.setAndMirrorFromSession('session_start_time');
+            }
+
+            // Save survey state so participants can continue later on the same device/browser.
+            SC.postPartialPatch(SC.collectPatch([
+                'session_start_time',
+                'participant_info',
+                'asrs_score',
+                'asrs_label',
+                'pss10_score',
+            ]));
+
+            // ── Proceed to Game 1 ──
+            window.location.href = 'game1/index.html';
+        }
+
+        (function setupAgeInputGuard() {
+            const ageInput = document.getElementById('age');
+            if (!ageInput) return;
+
+            ageInput.addEventListener('input', () => {
+                const digitsOnly = ageInput.value.replace(/\D/g, '');
+                if (ageInput.value !== digitsOnly) {
+                    ageInput.value = digitsOnly;
+                }
+            });
+
+            ageInput.addEventListener('blur', () => {
+                const raw = ageInput.value.trim();
+                if (raw === '') return;
+
+                const parsed = Number(raw);
+                if (!Number.isInteger(parsed)) {
+                    ageInput.value = '';
+                    return;
+                }
+
+                ageInput.value = String(Math.min(99, Math.max(16, parsed)));
+            });
+        })();
+    </script>
+
+</body>
+
+</html>

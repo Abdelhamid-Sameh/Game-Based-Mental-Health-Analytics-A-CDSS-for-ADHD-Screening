@@ -1,0 +1,16 @@
+# Python >= 3.11 recommended (required to install scikit-learn >= 1.8 which
+# matches the version used to train and pickle the model artefacts).
+# On Python 3.9/3.10 the system falls back to scikit-learn 1.6.x with a
+# compatibility shim in predict.py — inference still works but expect
+# InconsistentVersionWarning on load.
+
+flask>=3.0,<4
+streamlit>=1.35,<2
+shap>=0.45,<1
+joblib>=1.3,<2
+scikit-learn>=1.4,<2
+numpy>=1.26,<3
+scipy>=1.12,<2
+pandas>=2.1,<3
+matplotlib>=3.8,<4
+plotly<=5.0

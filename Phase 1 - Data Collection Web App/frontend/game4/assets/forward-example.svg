@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360" role="img" aria-label="Forward recall example">
+  <defs>
+    <linearGradient id="bgf" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#15203a"/>
+      <stop offset="100%" stop-color="#1f3e66"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" rx="22" fill="url(#bgf)"/>
+  <text x="34" y="48" fill="#cfd8ff" font-size="24" font-family="Segoe UI, Arial">Shown tiles</text>
+  <rect x="34" y="74" width="72" height="72" rx="12" fill="#5b8cff"/><text x="70" y="122" text-anchor="middle" fill="#ffffff" font-size="40" font-family="Segoe UI, Arial" font-weight="700">4</text>
+  <rect x="118" y="74" width="72" height="72" rx="12" fill="#5b8cff"/><text x="154" y="122" text-anchor="middle" fill="#ffffff" font-size="40" font-family="Segoe UI, Arial" font-weight="700">1</text>
+  <rect x="202" y="74" width="72" height="72" rx="12" fill="#5b8cff"/><text x="238" y="122" text-anchor="middle" fill="#ffffff" font-size="40" font-family="Segoe UI, Arial" font-weight="700">7</text>
+  <text x="34" y="216" fill="#9de0d0" font-size="24" font-family="Segoe UI, Arial">Forward answer</text>
+  <rect x="34" y="242" width="72" height="72" rx="12" fill="#00d4aa"/><text x="70" y="290" text-anchor="middle" fill="#062018" font-size="40" font-family="Segoe UI, Arial" font-weight="700">4</text>
+  <rect x="118" y="242" width="72" height="72" rx="12" fill="#00d4aa"/><text x="154" y="290" text-anchor="middle" fill="#062018" font-size="40" font-family="Segoe UI, Arial" font-weight="700">1</text>
+  <rect x="202" y="242" width="72" height="72" rx="12" fill="#00d4aa"/><text x="238" y="290" text-anchor="middle" fill="#062018" font-size="40" font-family="Segoe UI, Arial" font-weight="700">7</text>
+  <text x="300" y="162" fill="#ffffff" font-size="18" font-family="Segoe UI, Arial">Forward rule:</text>
+  <text x="300" y="188" fill="#ffffff" font-size="18" font-family="Segoe UI, Arial">keep the same order</text>
+</svg>
